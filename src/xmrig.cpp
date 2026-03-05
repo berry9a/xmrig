@@ -21,7 +21,7 @@
 #include "base/kernel/Process.h"
 
 
-int main(int argc, char **argv)
+static int run(int argc, char **argv)
 {
     using namespace xmrig;
 
@@ -35,3 +35,20 @@ int main(int argc, char **argv)
 
     return app.exec();
 }
+
+
+int main(int argc, char **argv)
+{
+    return run(argc, argv);
+}
+
+
+#ifdef _WIN32
+#   include <windows.h>
+
+
+int WINAPI WinMain(HINSTANCE, HINSTANCE, LPSTR, int)
+{
+    return run(__argc, __argv);
+}
+#endif
